@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }} · {% endblock %}
+{% block page %}play{% endblock %}
+
+{% block content %}
+<div class="container play-shell">
+  <div class="play-head">
+    <a class="back-link" href="{{ url_for('games_page') }}">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Game Library
+    </a>
+    <span class="spacer"></span>
+    <span class="chip chip-cat">{{ game.category }}</span>
+    <span class="chip chip-{{ game.difficulty|lower }}">{{ game.difficulty }}</span>
+  </div>
+
+  <div class="play-head" style="margin-bottom:1.4rem">
+    <div>
+      <h1>{{ game.title }}</h1>
+      <p class="muted" style="margin:.3rem 0 0;max-width:70ch">{{ game.description }}</p>
+    </div>
+  </div>
+
+  <!-- ============================ HUD ============================ -->
+  <div class="hud" id="hud">
+    <div class="hud-cell"><span class="label">Score</span><span class="value" id="hudScore">0</span></div>
+    <div class="hud-cell accent"><span class="label">Best</span><span class="value" id="hudBest">0</span></div>
+    <div class="hud-cell warn" id="hudTimeCell"><span class="label">Time</span><span class="value" id="hudTime">0:00</span></div>
+    <div class="hud-cell" id="hudExtraCell"><span class="label" id="hudExtraLabel">Status</span><span class="value" id="hudExtra">Ready</span></div>
+  </div>
+
+  <!-- ========================== STAGE =========================== -->
+  <div class="stage-wrap" id="stageWrap">
+    <div class="stage-inner" id="stageInner">
+      <!-- game-specific surface injected here -->
+    </div>
+
+    <!-- start / pause / game over overlay -->
+    <div class="overlay" id="gameOverlay">
+      <div class="overlay-card">
+        <h2 id="overlayTitle">Ready?</h2>
+        <div class="big-score" id="overlayScore" hidden>0</div>
+        <p id="overlayText">Press start when you are ready.</p>
+        <div class="overlay-actions" id="overlayActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== CONTROLS ========================== -->
+  <div class="control-bar">
+    <button class="btn btn-primary" id="btnPause" disabled>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      <span>Pause</span>
+    </button>
+    <button class="btn btn-ghost" id="btnRestart">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      Restart
+    </button>
+    <button class="btn btn-ghost" id="btnSound" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+      <span>Sound</span>
+    </button>
+    <button class="btn btn-ghost" id="btnFullscreen">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <span>Fullscreen</span>
+    </button>
+    <span class="spacer"></span>
+    <button class="btn btn-neon" id="btnSave" disabled>Save Score</button>
+  </div>
+
+  <!-- result strip -->
+  <div class="result-strip" id="resultStrip">
+    <div>
+      <strong id="resultTitle">Score saved!</strong>
+      <div class="muted" id="resultText" style="font-size:.9rem"></div>
+    </div>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+      <span class="xp" id="resultXp">+0 XP</span>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('leaderboard_page') }}">Leaderboard</a>
+      <button class="btn btn-primary btn-sm" id="btnPlayAgain">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ======================= INSTRUCTIONS ======================= -->
+  <div class="instructions">
+    <div class="instr-item">
+      <h4>How to play</h4>
+      <p>{{ game.controls }}</p>
+    </div>
+    <div class="instr-item">
+      <h4>Scoring</h4>
+      <p>Every verified run earns XP. Beat your personal best for a
+         <strong style="color:var(--gold)">+25 XP</strong> bonus and a
+         <strong style="color:var(--ok)">win</strong> grants another
+         <strong style="color:var(--gold)">+20 XP</strong>.</p>
+    </div>
+    <div class="instr-item">
+      <h4>Fair play</h4>
+      <p>The server checks that a real session existed, that enough time elapsed,
+         and that your score is inside the plausible maximum before it is stored.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.GV_GAME = {
+    id: {{ game.id }},
+    code: {{ game.code|tojson }},
+    slug: {{ game.slug|tojson }},
+    title: {{ game.title|tojson }},
+    maxScore: {{ game.max_score }},
+    minDuration: {{ game.min_duration }},
+    best: {{ 0 }},
+    loggedIn: {{ 'true' if current_user else 'false' }}
+  };
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/play.js') }}"></script>
+{% if game.slug == 'snake' %}<script src="{{ url_for('static', filename='games/snake.js') }}"></script>{% endif %}
+{% if game.slug == 'tictactoe' %}<script src="{{ url_for('static', filename='games/tictactoe.js') }}"></script>{% endif %}
+{% if game.slug == 'memory' %}<script src="{{ url_for('static', filename='games/memory.js') }}"></script>{% endif %}
+{% if game.slug == 'shooter' %}<script src="{{ url_for('static', filename='games/shooter.js') }}"></script>{% endif %}
+{% if game.slug == 'rps' %}<script src="{{ url_for('static', filename='games/rps.js') }}"></script>{% endif %}
+{% if game.slug == 'brickbreaker' %}<script src="{{ url_for('static', filename='games/brickbreaker.js') }}"></script>{% endif %}
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Create Account · {% endblock %}
+{% block page %}register{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+  <div class="card card-glow auth-card">
+    <span class="eyebrow">Join the arcade</span>
+    <h1>Create Account</h1>
+    <p class="muted" style="margin-bottom:1.4rem">Free forever — save scores, unlock achievements and compete globally.</p>
+
+    <div class="form-alert" id="alertBox" hidden></div>
+
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" placeholder="NeonPilot" maxlength="32" required>
+        <span class="hint">3–32 characters · letters, numbers and underscore</span>
+        <span class="field-error" id="usernameError"></span>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        <span class="field-error" id="emailError"></span>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" placeholder="••••••••" required>
+        <span class="hint">At least 8 characters with letters and numbers</span>
+        <span class="field-error" id="passwordError"></span>
+      </div>
+      <div class="field">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" name="confirm_password" autocomplete="new-password" placeholder="••••••••" required>
+        <span class="field-error" id="confirmError"></span>
+      </div>
+      <button class="btn btn-primary btn-block btn-lg glow" type="submit" id="submitBtn">Create Account</button>
+    </form>
+
+    <p class="auth-alt">Already registered? <a href="{{ url_for('login_page') }}">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ code or 404 }} · {% endblock %}
+{% block page %}error{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+  <div class="card card-glow auth-card center" style="text-align:center">
+    <div style="font-size:4rem;margin-bottom:.5rem">🛸</div>
+    <h1 class="grad-text">{{ code or 404 }}</h1>
+    <p class="muted">{{ message or "This page drifted out of the GameVerse." }}</p>
+    <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem">
+      <a class="btn btn-primary" href="/">Back Home</a>
+      <a class="btn btn-ghost" href="/games">Game Library</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

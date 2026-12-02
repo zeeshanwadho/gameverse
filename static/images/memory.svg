@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1224"/><stop offset="1" stop-color="#1A0F2B"/></linearGradient>
+<linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="400" height="250" fill="url(#bg)"/>
+<g filter="url(#gl)">
+<rect x="52" y="52" width="72" height="94" rx="12" fill="url(#c1)" transform="rotate(-8 88 99)"/>
+<rect x="140" y="46" width="72" height="94" rx="12" fill="#101729" stroke="#00D9FF" stroke-width="3" transform="rotate(3 176 93)"/>
+<rect x="232" y="52" width="72" height="94" rx="12" fill="url(#c1)" transform="rotate(9 268 99)"/>
+<rect x="94" y="140" width="72" height="80" rx="12" fill="#101729" stroke="#EC4899" stroke-width="3" transform="rotate(5 130 180)"/>
+<rect x="204" y="142" width="72" height="80" rx="12" fill="url(#c1)" transform="rotate(-6 240 182)"/></g>
+<g fill="#fff" font-family="Orbitron,sans-serif" font-size="34" font-weight="700" text-anchor="middle">
+<text x="88" y="112" transform="rotate(-8 88 99)">&#9733;</text>
+<text x="268" y="112" transform="rotate(9 268 99)">&#9733;</text>
+<text x="240" y="196" transform="rotate(-6 240 182)">&#9733;</text></g>
+<text x="176" y="105" font-family="Orbitron,sans-serif" font-size="30" font-weight="700" fill="#00D9FF" text-anchor="middle">?</text>
+<text x="130" y="192" font-family="Orbitron,sans-serif" font-size="30" font-weight="700" fill="#EC4899" text-anchor="middle">?</text>
+<text x="24" y="240" font-family="Orbitron,sans-serif" font-size="17" font-weight="700" fill="#EC4899" letter-spacing="3">MEMORY MATCH</text>
+</svg>

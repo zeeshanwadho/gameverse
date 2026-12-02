@@ -1,0 +1,130 @@
+/* ==========================================================================
+   GAMEVERSE · responsive layer  (desktop -> mobile)
+   ========================================================================== */
+
+/* ------------------------------------------------------------- <= 1100px */
+@media (max-width: 1100px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 2.4rem; }
+  .hero-visual { min-height: 300px; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-hero { grid-template-columns: auto 1fr; }
+  .profile-hero .profile-cta { grid-column: 1 / -1; }
+}
+
+/* --------------------------------------------------------------- <= 900px */
+@media (max-width: 900px) {
+  :root { --nav-h: 62px; }
+
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-actions .btn, .nav-actions .user-chip { display: none; }
+  .nav-actions #soundToggle { display: grid; }
+  .nav-actions { gap: .45rem; }
+
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-head { flex-direction: column; align-items: flex-start; gap: .7rem; }
+
+  .podium { gap: .7rem; }
+  .podium-slot.first .avatar { width: 78px; height: 78px; font-size: 1.8rem; }
+  .podium-avatar .avatar { width: 60px; height: 60px; font-size: 1.3rem; }
+
+  .rps-arena { grid-template-columns: 1fr; gap: .8rem; }
+  .rps-vs { display: none; }
+
+  .instructions { grid-template-columns: 1fr; }
+  .hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .control-bar { gap: .5rem; }
+  .control-bar .btn { flex: 1 1 auto; }
+}
+
+/* --------------------------------------------------------------- <= 700px */
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .games-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2.4rem; }
+  .footer-bottom { flex-direction: column; gap: .4rem; }
+
+  .hero { padding-top: 2.4rem; }
+  .hero-stats { gap: 1.4rem; }
+  .hero-stat strong { font-size: 1.5rem; }
+  .hero-cta .btn { width: 100%; }
+  .holo-ring.r1 { width: 250px; height: 250px; }
+  .holo-ring.r2 { width: 190px; height: 190px; }
+  .holo-core { width: 140px; height: 140px; font-size: 1.15rem; }
+
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .filter-group { overflow-x: auto; flex-wrap: nowrap; padding-bottom: .3rem; }
+  .filter-btn { white-space: nowrap; }
+  .select-wrap select { width: 100%; }
+
+  .lb-table thead { display: none; }
+  .lb-table, .lb-table tbody, .lb-table tr, .lb-table td { display: block; width: 100%; }
+  .lb-table tbody tr { padding: .8rem .9rem; border-bottom: 1px solid rgba(255,255,255,.07); position: relative; }
+  .lb-table td { padding: .18rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .lb-table td::before { content: attr(data-label); color: var(--muted); font-family: var(--font-display);
+    font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
+  .lb-table td.lb-player-cell::before { display: none; }
+  .lb-table td.lb-rank { position: absolute; top: .8rem; right: .9rem; width: auto; }
+  .lb-table td.lb-player-cell { margin-bottom: .35rem; }
+
+  .profile-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .profile-badges { justify-content: center; }
+
+  .settings-grid { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .modal-card { padding: 1.4rem; }
+  .toast-stack { left: 1rem; right: 1rem; width: auto; }
+
+  .memory-grid { gap: .45rem; }
+  .rps-btn { width: 78px; height: 78px; font-size: 2rem; }
+  .rps-scoreboard { gap: .5rem; }
+
+  .bar-row { grid-template-columns: 92px 1fr auto; gap: .6rem; }
+}
+
+/* --------------------------------------------------------------- <= 480px */
+@media (max-width: 480px) {
+  .container { width: 94vw; }
+  .brand-text { font-size: 1rem; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .stat-tile .num { font-size: 1.45rem; }
+  .hud-cell .value { font-size: 1.1rem; }
+  .ach-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.1rem; }
+  .float-chip { display: none; }
+  .podium-base { padding: .8rem .3rem; font-size: .66rem; }
+  .podium-slot strong { font-size: .84rem; }
+  .podium-slot .pts { font-size: .78rem; }
+}
+
+/* --------------------------------------------------------- touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .touch-pad { display: flex; flex-wrap: wrap; }
+  .thumb-overlay { opacity: 1; background: linear-gradient(180deg, rgba(8,11,20,0) 55%, rgba(8,11,20,.7)); }
+  .play-orb { transform: scale(.86); }
+  .game-card:hover .game-thumb img { transform: none; }
+  .btn:hover { transform: none; }
+}
+
+/* ------------------------------------------------------- large screens */
+@media (min-width: 1600px) {
+  .container { width: min(1400px, 92vw); }
+  body { font-size: 18px; }
+}
+
+/* ------------------------------------------------- high contrast / a11y */
+@media (prefers-contrast: more) {
+  :root { --line: rgba(255,255,255,.4); --muted: #D4D4D8; }
+  .card, .panel { background: rgba(8,11,20,.95); }
+}
+
+/* --------------------------------------------------------- print (rare) */
+@media print {
+  .bg-effects, .navbar, .footer, .toast-stack, .control-bar { display: none !important; }
+  body { background: #fff; color: #000; }
+}

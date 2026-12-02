@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Sign In · {% endblock %}
+{% block page %}login{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+  <div class="card card-glow auth-card">
+    <span class="eyebrow">Welcome back</span>
+    <h1>Sign In</h1>
+    <p class="muted" style="margin-bottom:1.4rem">Continue your climb through the GameVerse.</p>
+
+    <div class="form-alert" id="alertBox" hidden></div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        <span class="field-error" id="emailError"></span>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+        <span class="field-error" id="passwordError"></span>
+      </div>
+      <button class="btn btn-primary btn-block btn-lg glow" type="submit" id="submitBtn">Sign In</button>
+    </form>
+
+    <p class="auth-alt">New to GameVerse? <a href="{{ url_for('register_page') }}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

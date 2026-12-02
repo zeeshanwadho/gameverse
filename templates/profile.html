@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Profile · {% endblock %}
+{% block page %}profile{% endblock %}
+
+{% block content %}
+<div class="container page-head">
+  <span class="eyebrow">Player Profile</span>
+  <h1>Your <span class="grad-text">Career</span></h1>
+</div>
+
+<div class="container">
+  <!-- hero -->
+  <div class="card card-glow profile-hero">
+    <span class="avatar av-{{ current_user.avatar }}">{{ current_user.username[:1]|upper }}</span>
+    <div>
+      <h2 class="profile-name" id="pfName">{{ current_user.username }}</h2>
+      <p class="profile-sub">
+        {{ current_user.email }} · joined {{ current_user.created_at.strftime('%b %d, %Y') }}
+      </p>
+      <div class="profile-badges">
+        <span class="chip chip-cat" id="pfRank">Level 1 · Beginner</span>
+        <span class="chip chip-gold" id="pfXp">0 XP</span>
+        <span class="chip" id="pfMember">Member</span>
+      </div>
+      <div class="level-bar"><i id="levelFill" style="width:0%"></i></div>
+      <div class="level-meta"><span id="levelNow">0 XP</span><span id="levelNext">Next level at 100 XP</span></div>
+    </div>
+    <div class="profile-cta" style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="{{ url_for('settings_page') }}">Edit Profile</a>
+      <a class="btn btn-neon btn-sm" href="{{ url_for('games_page') }}">Play</a>
+    </div>
+  </div>
+
+  <!-- headline stats -->
+  <div class="stat-grid mt-2" id="headlineStats">
+    <div class="stat-tile"><span class="num" id="stPoints">0</span><span class="cap">Total Points</span></div>
+    <div class="stat-tile"><span class="num" id="stXp">0</span><span class="cap">Total XP</span></div>
+    <div class="stat-tile"><span class="num" id="stGames">0</span><span class="cap">Games Played</span></div>
+    <div class="stat-tile"><span class="num" id="stBest">0</span><span class="cap">Best Score</span></div>
+    <div class="stat-tile"><span class="num" id="stWins">0</span><span class="cap">Wins</span></div>
+    <div class="stat-tile"><span class="num" id="stRuns">0</span><span class="cap">Verified Runs</span></div>
+  </div>
+
+  <div class="grid grid-2 mt-2" style="align-items:start">
+    <!-- per-game statistics -->
+    <div class="panel">
+      <div class="panel-title"><h3>Game Statistics</h3><span class="chip">By game</span></div>
+      <div id="gameStats"><div class="skeleton" style="height:180px"></div></div>
+    </div>
+
+    <!-- recent games -->
+    <div class="panel">
+      <div class="panel-title"><h3>Recently Played</h3></div>
+      <div class="recent-list" id="recentList"><div class="skeleton" style="height:180px"></div></div>
+    </div>
+  </div>
+
+  <!-- achievements -->
+  <div class="panel mt-2">
+    <div class="panel-title">
+      <h3>Achievements</h3>
+      <span class="chip chip-gold" id="achCount">0 / 0</span>
+    </div>
+    <div class="ach-grid" id="achGrid"><div class="skeleton" style="height:120px"></div></div>
+  </div>
+
+  <!-- daily challenges -->
+  <div class="grid grid-2 mt-2" style="align-items:start">
+    <div class="panel">
+      <div class="panel-title">
+        <h3>Daily Challenges</h3>
+        <span class="chip chip-cat" id="chalDate">Today</span>
+      </div>
+      <div class="challenge-list" id="chalList"><div class="skeleton" style="height:200px"></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><h3>Career Breakdown</h3></div>
+      <div id="careerBars"><div class="skeleton" style="height:200px"></div></div>
+    </div>
+  </div>
+
+  <div class="center mt-3" style="padding-bottom:2rem">
+    <a class="btn btn-ghost" href="{{ url_for('settings_page') }}">Account Settings</a>
+    <button class="btn btn-danger" id="pfLogout">Log Out</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

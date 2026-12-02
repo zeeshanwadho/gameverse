@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard · {% endblock %}
+{% block page %}leaderboard{% endblock %}
+
+{% block content %}
+<div class="container page-head">
+  <span class="eyebrow">Global Rankings</span>
+  <h1>Leader<span class="grad-text">board</span></h1>
+  <p>Rankings are calculated from verified score records only — every entry on this board passed server-side validation.</p>
+</div>
+
+<div class="container">
+  <!-- podium -->
+  <div class="podium" id="podium">
+    <div class="podium-slot second">
+      <div class="podium-avatar"><span class="avatar av-pixel">2</span><span class="rank-badge">2</span></div>
+      <strong>—</strong><span class="pts">0 pts</span>
+      <div class="podium-base">Runner-up</div>
+    </div>
+    <div class="podium-slot first">
+      <div class="podium-avatar"><span class="crown">👑</span><span class="avatar av-blaze">1</span><span class="rank-badge">1</span></div>
+      <strong>—</strong><span class="pts">0 pts</span>
+      <div class="podium-base">Champion</div>
+    </div>
+    <div class="podium-slot third">
+      <div class="podium-avatar"><span class="avatar av-zenith">3</span><span class="rank-badge">3</span></div>
+      <strong>—</strong><span class="pts">0 pts</span>
+      <div class="podium-base">Contender</div>
+    </div>
+  </div>
+
+  <!-- toolbar -->
+  <div class="lb-toolbar">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-scope="all" role="tab">All-Time</button>
+      <button class="tab" data-scope="weekly" role="tab">This Week</button>
+      <button class="tab" data-scope="game" role="tab">By Game</button>
+    </div>
+
+    <div class="select-wrap" id="gameSelectWrap" hidden>
+      <select id="gameSelect" aria-label="Choose a game"></select>
+    </div>
+
+    <div class="search-box" style="max-width:300px">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="playerSearch" placeholder="Search players…" aria-label="Search players" autocomplete="off">
+    </div>
+
+    <span class="spacer" style="flex:1"></span>
+    <span class="chip chip-cat" id="scopeChip">All-time</span>
+  </div>
+
+  <!-- table -->
+  <div class="panel lb-card">
+    <div class="scroll">
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Points</th>
+            <th>XP</th>
+            <th>Games</th>
+            <th>Wins</th>
+            <th>Best Score</th>
+          </tr>
+        </thead>
+        <tbody id="lbBody">
+          <tr><td colspan="7"><div class="loader"><div class="loader-ring"></div><p>Loading rankings…</p></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-empty" id="lbEmpty" hidden>
+      <div style="font-size:2.4rem">🏆</div>
+      <h3>No players found</h3>
+      <p>Play a few games and save your scores to appear here.</p>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('games_page') }}">Play now</a>
+    </div>
+  </div>
+
+  <!-- arcade stats -->
+  <div class="stat-grid mt-2">
+    <div class="stat-tile"><span class="num" id="lbPlayers">0</span><span class="cap">Players</span></div>
+    <div class="stat-tile"><span class="num" id="lbRuns">0</span><span class="cap">Verified Runs</span></div>
+    <div class="stat-tile"><span class="num" id="lbPoints">0</span><span class="cap">Points Scored</span></div>
+    <div class="stat-tile"><span class="num" id="lbAch">0</span><span class="cap">Achievements</span></div>
+  </div>
+
+  <p class="muted center mt-2" style="font-size:.88rem">
+    Only scores submitted through a validated game session are shown.
+    <a href="{{ url_for('games_page') }}" style="color:var(--neon)">Start playing →</a>
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+{% endblock %}

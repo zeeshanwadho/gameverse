@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Settings · {% endblock %}
+{% block page %}settings{% endblock %}
+
+{% block content %}
+<div class="container page-head">
+  <span class="eyebrow">Preferences</span>
+  <h1>Account <span class="grad-text">Settings</span></h1>
+  <p>Tune audio, pick a theme and manage your account. Preferences sync to your profile on the server.</p>
+</div>
+
+<div class="container settings-grid">
+  <!-- ------------------------------------------------------- audio -->
+  <div class="panel">
+    <div class="panel-title"><h3>Audio</h3><span class="chip chip-cat">Web Audio</span></div>
+
+    <div class="setting-row">
+      <span class="lbl"><strong>Background Music</strong><small>Ambient chiptune loop</small></span>
+      <label class="switch"><input type="checkbox" id="setMusic"><span class="track"></span></label>
+    </div>
+    <div class="setting-row">
+      <span class="lbl"><strong>Sound Effects</strong><small>UI, gameplay and reward sounds</small></span>
+      <label class="switch"><input type="checkbox" id="setSfx"><span class="track"></span></label>
+    </div>
+
+    <div class="field mt-1">
+      <label for="volMaster">Master Volume · <span id="volMasterVal">80%</span></label>
+      <input type="range" id="volMaster" min="0" max="100" value="80">
+    </div>
+    <div class="field">
+      <label for="volMusic">Music Volume · <span id="volMusicVal">45%</span></label>
+      <input type="range" id="volMusic" min="0" max="100" value="45">
+    </div>
+    <div class="field">
+      <label for="volSfx">Effects Volume · <span id="volSfxVal">90%</span></label>
+      <input type="range" id="volSfx" min="0" max="100" value="90">
+    </div>
+
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" id="testSound">Test sound</button>
+      <button class="btn btn-ghost btn-sm" id="testMusic">Toggle music</button>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------- theme -->
+  <div class="panel">
+    <div class="panel-title"><h3>Appearance</h3><span class="chip">Theme</span></div>
+
+    <div class="field">
+      <label>Colour Theme</label>
+      <div class="theme-swatches" id="themeSwatches">
+        <button class="swatch sw-neon" data-theme="neon">Neon</button>
+        <button class="swatch sw-violet" data-theme="violet">Violet</button>
+        <button class="swatch sw-crimson" data-theme="crimson">Crimson</button>
+        <button class="swatch sw-emerald" data-theme="emerald">Emerald</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <span class="lbl"><strong>Reduced Motion</strong><small>Minimise animations and background effects</small></span>
+      <label class="switch"><input type="checkbox" id="setMotion"><span class="track"></span></label>
+    </div>
+
+    <div class="setting-row">
+      <span class="lbl"><strong>Session</strong><small>Signed in as {{ current_user.username }}</small></span>
+      <button class="btn btn-danger btn-sm" id="setLogout">Log out</button>
+    </div>
+  </div>
+
+  <!-- ----------------------------------------------------- profile -->
+  <div class="panel">
+    <div class="panel-title"><h3>Profile</h3><span class="chip">Public</span></div>
+    <form id="profileForm" novalidate>
+      <div class="field">
+        <label for="setUsername">Username</label>
+        <input type="text" id="setUsername" maxlength="32" value="{{ current_user.username }}">
+        <span class="field-error" id="setUsernameError"></span>
+      </div>
+      <div class="field">
+        <label for="setEmail">Email</label>
+        <input type="email" id="setEmail" value="{{ current_user.email }}" disabled>
+        <span class="hint">Email cannot be changed after registration.</span>
+      </div>
+      <div class="field">
+        <label>Avatar</label>
+        <div class="avatar-picker" id="avatarPicker">
+          {% for a in ['nova','pixel','vortex','blaze','echo','zenith'] %}
+          <button type="button" class="avatar-opt av-{{ a }} {% if current_user.avatar == a %}active{% endif %}"
+                  data-avatar="{{ a }}" aria-label="Avatar {{ a }}">{{ current_user.username[:1]|upper }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Save Profile</button>
+    </form>
+  </div>
+
+  <!-- ---------------------------------------------------- security -->
+  <div class="panel">
+    <div class="panel-title"><h3>Security</h3><span class="chip chip-hard">Private</span></div>
+    <form id="passwordForm" novalidate>
+      <div class="field">
+        <label for="curPass">Current Password</label>
+        <input type="password" id="curPass" autocomplete="current-password">
+        <span class="field-error" id="curPassError"></span>
+      </div>
+      <div class="field">
+        <label for="newPass">New Password</label>
+        <input type="password" id="newPass" autocomplete="new-password">
+        <span class="hint">8+ characters with letters and numbers</span>
+        <span class="field-error" id="newPassError"></span>
+      </div>
+      <button class="btn btn-neon btn-block" type="submit">Change Password</button>
+    </form>
+    <p class="muted mt-1" style="font-size:.82rem">
+      Passwords are hashed with PBKDF2-SHA256 on the server and are never stored or transmitted in plain text.
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}
